@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Terço Digital - Meu Canto de Oração</title>
+    <style>
+        :root {
+            /* PALETA DE CORES PASTÉIS - MODO CLARO */
+            --bg-color: #fcfaf6;
+            --header-pastel: #e3f2fd;
+            --intencoes-pastel: #e8f5e9;
+            --oracao-pastel: #fff3e0;
+            --conclusao-pastel: #f3e5f5;
+            --primary-color: #546e7a;
+            --accent-color: #3498db;
+            --text-color: #37474f;
+            --card-bg: #ffffff;
+            --sub-text: #90a4ae;
+            --border-color: #cfd8dc;
+            --box-bg: #fafafa;
+            
+            --container-shadow: 0 8px 24px rgba(0,0,0,0.05);
+            --container-radius: 16px;
+            --container-max-height: auto;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #121212;
+            --header-pastel: #1a2a3a;
+            --intencoes-pastel: #142219;
+            --oracao-pastel: #2a1e17;
+            --conclusao-pastel: #251827;
+            --primary-color: #ecf0f1;
+            --accent-color: #2980b9;
+            --text-color: #e0e0e0;
+            --card-bg: #1e1e1e;
+            --sub-text: #b3b3b3;
+            --border-color: #455a64;
+            --box-bg: #252525;
+            --container-shadow: 0 8px 24px rgba(0,0,0,0.2);
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.3s, color 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 450px;
+            height: 100%;
+            max-height: var(--container-max-height);
+            background: var(--card-bg);
+            box-shadow: var(--container-shadow);
+            border-radius: var(--container-radius);
+            text-align: center;
+            box-sizing: border-box;
+            position: relative;
+            transition: background 0.3s, max-height 0.3s, border-radius 0.3s;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        @media (max-width: 480px) {
+            :root {
+                --container-radius: 0px;
+                --container-shadow: none;
+            }
+            .app-container {
+                height: 100vh;
+                max-width: 100vw;
+            }
+        }
+
+        .top-actions {
+            background-color: var(--header-pastel);
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 20px;
+            flex-shrink: 0;
+            border-bottom: 1px solid var(--border-color);
+            transition: background 0.3s;
+        }
+
+        .util-btn {
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            cursor: pointer;
+            padding: 8px 12px;
+            color: var(--primary-color);
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+
+        .util-btn:hover {
+            background: rgba(128, 128, 128, 0.1);
+        }
+
+        .intencoes-container {
+            background-color: var(--intencoes-pastel);
+            padding: 15px 20px;
+            text-align: left;
+            flex-shrink: 0;
+            border-bottom: 1px solid var(--border-color);
+            transition: background 0.3s;
+        }
+
+        .intencoes-textarea {
+            width: 100%;
+            height: 45px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 8px;
+            font-family: inherit;
+            font-size: 0.85rem;
+            resize: none;
+            box-sizing: border-box;
+            background-color: var(--box-bg);
+            color: var(--text-color);
+        }
+
+        .conteudo-oracao {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .misterio-header {
+            font-size: 1.1rem;
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-bottom: 3px;
+        }
+
+        .misterio-sub {
+            font-size: 0.85rem;
+            color: var(--sub-text);
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+
+        .conta-visual {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 10px auto;
+            font-size: 1.4rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .conta-visual.ave-maria { background-color: #7986cb; }
+        .conta-visual.pai-nosso { background-color: #ffb74d; }
+        .conta-visual.inicio-fim { background-color: #a1887f; }
+
+        .oracao-box {
+            background-color: var(--oracao-pastel);
+            min-height: 140px;
+            margin: 10px 0;
+            padding: 15px;
+            border-left: 4px solid var(--primary-color);
+            border-radius: 8px;
+            text-align: left;
+            transition: background 0.3s;
+        }
+
+        .oracao-titulo {
+            font-weight: bold;
+            margin-bottom: 6px;
+            color: var(--primary-color);
+        }
+
+        .oracao-texto {
+            font-size: 0.95rem;
+            line-height: 1.4;
+            color: var(--text-color);
+            text-align: justify;
+        }
+
+        .progresso-texto {
+            font-size: 0.85rem;
+            color: var(--sub-text);
+            margin-bottom: 15px;
+            flex-shrink: 0;
+            padding: 0 20px;
+        }
+
+        .controles {
+            display: flex;
+            gap: 10px;
+            flex-shrink: 0;
+            padding: 0 20px 20px 20px;
+        }
+
+        .btn-action {
+            flex: 1;
+            padding: 16px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .btn-voltar {
+            background-color: #cfd8dc;
+            color: #37474f;
+            flex: 0.4;
+        }
+
+        [data-theme="dark"] .btn-voltar { background-color: #455a64; color: #ccc; }
+
+        .btn-avancar {
+            background-color: #546e7a;
+            color: white;
+        }
+        
+        [data-theme="dark"] .btn-avancar { background-color: #2980b9; }
+
+        .btn-action:active { transform: scale(0.98); }
+
+        .tela-conclusao {
+            background-color: var(--conclusao-pastel);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 10px 0;
+            border: 1px dashed var(--primary-color);
+            transition: background 0.3s;
+        }
+
+        .btn-recomeçar {
+            background-color: #81c784;
+            color: white;
+            margin-top: 15px;
+            width: 100%;
+        }
+
+        .btn-recomeçar:hover {
+            background-color: #66bb6a;
+        }
+
+        .btn-doacao {
+            background-color: #ba68c8;
+            color: white;
+            margin-top: 25px;
+            padding: 10px;
+            font-size: 0.85rem;
+            font-weight: normal;
+            width: 70%;
+            align-self: center;
+        }
+
+        .btn-doacao:hover {
+            background-color: #ab47bc;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container" id="app">
+    <div class="top-actions">
+        <button class="util-btn" id="btn-fullscreen" onclick="toggleFullscreen()" title="Expandir Tela">✝️</button>
+        <button class="util-btn" id="btn-theme" onclick="toggleTheme()" title="Alternar Tema">📿</button>
+    </div>
+
+    <div class="intencoes-container" id="area-intencoes">
+        <textarea class="intencoes-textarea" placeholder="Digite aqui suas intenções para este terço..."></textarea>
+    </div>
+
+    <div class="conteudo-oracao" id="bloco-principal">
+        <div class="misterio-header" id="misterio-titulo">-</div>
+        <div class="misterio-sub" id="misterio-descricao">-</div>
+
+        <div class="conta-visual" id="conta-tipo">📿</div>
+
+        <div class="oracao-box">
+            <div class="oracao-titulo" id="oracao-nome">-</div>
+            <div class="oracao-texto" id="oracao-corpo">-</div>
+        </div>
+    </div>
+
+    <div class="progresso-texto" id="progresso-status">-</div>
+
+    <div class="controles" id="bloco-controles">
+        <button class="btn-action btn-voltar" onclick="voltarConta()">Voltar</button>
+        <button class="btn-action btn-avancar" onclick="avancarConta()">Avançar</button>
+    </div>
+</div>
+
+<script>
+    const oracoes = {
+        sinalcruz: { nome: "Sinal da Cruz", texto: "Pelo sinal da Santa Cruz, livrai-nos, Deus, nosso Senhor, dos nossos inimigos. Em nome do Pai, e do Filho, e do Espírito Santo. Amém." },
+        creio: { nome: "Creio (Apostólico)", texto: "Creio em Deus Pai Todo-Poderoso, Criador do céu e da terra; e em Jesus Cristo, seu único Filho, nosso Senhor; que foi concebido pelo poder do Espírito Santo; nasceu da Virgem Maria, padeceu sob Pôncio Pilatos, foi cuzificado, morto e sepultado; desceu à mansão dos mortos; ressucitou ao terceiro dia; subiu aos céus, está sentado à direita de Deus Pai todo-poderoso, donde há de vir a julgar os vivos e os mortos. Creio no Espírito Santo, na Santa Igreja Católica, na comunhão dos Santos, na remissão dos pecados, na ressurreição da carne, na vida eterna. Amém." },
+        painosso: { nome: "Pai-Nosso", texto: "Pai nosso que estais nos céus, santificado seja o vosso nome; venha a nós o vosso reino, seja feita a vossa vontade assim na terra como no céu. O pão nosso de cada dia nos dai hoje; perdoai-nos as nossas ofensas assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação, mas livrai-nos do mal. Amém." },
+        avemaria: { nome: "Ave-Maria", texto: "Ave Maria, cheia de graça, o Senhor é convosco, bendita sois vós entre as mulheres e bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora da nossa morte. Amém." },
+        gloria: { nome: "Glória ao Pai", texto: "Glória ao Pai, ao Filho e ao Espírito Santo. Como era no princípio, agora e sempre. Amém." },
+        jaculatoria: { nome: "Oração de Fátima (Jaculatória)", texto: "Ó meu Jesus, perdoai-nos, livrai-nos do fogo do inferno, levai as almas todas para o céu e socorrei principalmente as que mais precisarem. Amém." },
+        salverainha: { nome: "Salve-Rainha", texto: "Salve, Rainha, Mãe de misericórdia, vida, doçura e esperança nossa, salve! A vós bradamos os degredados filhos de Eva. A vós suspiramos, gemendo e chorando neste vale de lágrimas. Eia, pois, Advogada nossa, esses vossos olhos misericordiosos a nós volvei, e depois deste desterro mostrai-nos Jesus, bendito fruto do vosso ventre, ó clemente, ó piedosa, ó doce sempre Virgem Maria. Rogai por nós, Santa Mãe de Deus, para que sejamos dignos das promessas de Cristo. Amém." }
+    };
+
+    const titulosMisterios = [
+        "1º Mistério: A Anunciação do Anjo e a Encarnação do Verbo",
+        "2º Mistério: A Visitação de Nossa Senhora à sua prima Santa Isabel",
+        "3º Mistério: O Nascimento de Jesus na Gruta de Belém",
+        "4º Mistério: A Apresentação do Menino Jesus no Templo",
+        "5º Mistério: A Perda e o Encontro de Jesus no Templo entre os Doutores"
+    ];
+
+    // LÓGICA CORRIGIDA: Sem misturar propriedades vazias ou loops quebrados
+    function gerarFluxoTerco() {
+        let fluxo = [];
+        fluxo.push({ tipo: 'inicio-fim', oracao: 'sinalcruz', label: 'Introdução' });
+        fluxo.push({ tipo: 'inicio-fim', oracao: 'creio', label: 'Profissão de Fé' });
+        fluxo.push({ tipo: 'pai-nosso', oracao: 'painosso', label: 'Pelas intenções do Papa' });
+        fluxo.push({ tipo: 'ave-maria', oracao: 'avemaria', conta: 1, label: 'Fé' });
+        fluxo.push({ tipo: 'ave-maria', oracao: 'avemaria', conta: 2, label: 'Esperança' });
+        fluxo.push({ tipo: 'ave-maria', oracao: 'avemaria', conta: 3, label: 'Caridade' });
+        fluxo.push({ tipo: 'transicao', oracao: 'gloria', label: 'Trindade Santa' });
+
+        for (let d = 1; d <= 5; d++) {
+            let mistTexto = titulosMisterios[d-1];
+            
+            // Pai Nosso da Dezena
+            fluxo.push({ tipo: 'pai-nosso', oracao: 'painosso', dezena: d, mist: mistTexto });
+            
+            // As 10 Ave-Marias completas
+            for (let a = 1; a <= 10; a++) {
+                fluxo.push({ tipo: 'ave-maria', oracao: 'avemaria', conta: a, dezena: d, mist: mistTexto });
+            }
+            
+            // Transições da Dezena
+            fluxo.push({ tipo: 'transicao', oracao: 'gloria', dezena: d, mist: mistTexto });
+            fluxo.push({ tipo: 'transicao', oracao: 'jaculatoria', dezena: d, mist: mistTexto });
+        }
+
+        fluxo.push({ tipo: 'inicio-fim', oracao: 'salverainha', label: 'Encerramento' });
+        return fluxo;
+    }
+
+    const fluxoCompleto = gerarFluxoTerco();
+    let indiceAtual = 0;
+
+    function atualizarTela() {
+        if (indiceAtual >= fluxoCompleto.length) {
+            exibirTelaConclusao();
+            return;
+        }
+
+        document.getElementById('bloco-principal').style.display = 'flex';
+        document.getElementById('bloco-controles').style.display = 'flex';
+        document.getElementById('area-intencoes').style.display = 'block';
+        if(document.getElementById('conclusao-box')) {
+            document.getElementById('conclusao-box').remove();
+        }
+
+        const passo = fluxoCompleto[indiceAtual];
+        const oracaoInfo = oracoes[passo.oracao];
+        
+        document.getElementById('oracao-nome').innerText = oracaoInfo.nome;
+        document.getElementById('oracao-corpo').innerText = oracaoInfo.texto;
+        
+        if (passo.mist) {
+            document.getElementById('misterio-titulo').innerText = `Mistério Atual`;
+            document.getElementById('misterio-descricao').innerText = passo.mist;
+        } else {
+            document.getElementById('misterio-titulo').innerText = `Terço Digital`;
+            document.getElementById('misterio-descricao').innerText = passo.label || "Oração Inicial";
+        }
+
+        const contaVisual = document.getElementById('conta-tipo');
+        if (passo.tipo === 'ave-maria') {
+            contaVisual.innerText = "🔵";
+            contaVisual.className = "conta-visual ave-maria";
+            if(passo.dezena) {
+                document.getElementById('progresso-status').innerText = `${passo.dezena}ª Dezena | Ave-Maria: ${passo.conta}/10`;
+            } else {
+                document.getElementById('progresso-status').innerText = `Ave-Maria Inicial: ${passo.conta}/3`;
+            }
+        } else if (passo.tipo === 'pai-nosso') {
+            contaVisual.innerText = "🟠";
+            contaVisual.className = "conta-visual pai-nosso";
+            document.getElementById('progresso-status').innerText = passo.dezena ? `Início da ${passo.dezena}ª Dezena` : `Pai-Nosso Inicial`;
+        } else if (passo.tipo === 'inicio-fim') {
+            contaVisual.innerText = "✝️";
+            contaVisual.className = "conta-visual inicio-fim";
+            document.getElementById('progresso-status').innerText = passo.label;
+        } else {
+            contaVisual.innerText = "✨";
+            contaVisual.className = "conta-visual";
+            document.getElementById('progresso-status').innerText = `Oração de Transição`;
+        }
+    }
+
+    function avancarConta() {
+        if (indiceAtual < fluxoCompleto.length) {
+            indiceAtual++;
+            atualizarTela();
+        }
+    }
+
+    // Corrigido para não quebrar índices ao retornar
+    function voltarConta() {
+        if (indiceAtual > 0) {
+            indiceAtual--;
+            atualizarTela();
+        }
+    }
+
+    function exibirTelaConclusao() {
+        document.getElementById('bloco-principal').style.display = 'none';
+        document.getElementById('bloco-controles').style.display = 'none';
+        document.getElementById('area-intencoes').style.display = 'none';
+        document.getElementById('progresso-status').innerText = "Santo Terço Concluído!";
+
+        const appContainer = document.getElementById('app');
+        
+        const conclusaoBox = document.createElement('div');
+        conclusaoBox.id = 'conclusao-box';
+        conclusaoBox.className = 'conteudo-oracao';
+        conclusaoBox.innerHTML = `
+            <div class="tela-conclusao">
+                <h2 style="margin-top:0; color: #6a1b9a;">🎉 Parabéns!</h2>
+                <p style="font-size: 1.05rem; line-height: 1.5; text-align: justify;">Você concluiu a reza do Santo Terço. Que as bênçãos e a paz deste momento permaneçam no seu coração e no seu lar.</p>
+                <span style="font-size: 2.5rem;">🌹🙏✨</span>
+            </div>
+            <button class="btn-action btn-recomeçar" onclick="recomecarTerco()">🔄 Rezar Novamente</button>
+            <button class="btn-action btn-doacao" onclick="fazerDoacao()">💝 Colabore com o projeto</button>
+        `;
+        
+        appContainer.insertBefore(conclusaoBox, document.getElementById('progresso-status'));
+    }
+
+    function fazerDoacao() {
+        window.open('https://link.mercadopago.com.br/mapesistore', '_blank');
+    }
+
+    function recomecarTerco() {
+        indiceAtual = 0;
+        atualizarTela();
+    }
+
+    function toggleTheme() {
+        const currentTheme = document.documentElement.getAttribute('data-theme');
+        const targetTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', targetTheme);
+    }
+
+    function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().then(() => {
+                document.getElementById('app').style.height = "100vh";
+            }).catch(err => {
+                console.log(`Modo tela cheia recusado: ${err.message}`);
+            });
+        } else {
+            document.exitFullscreen();
+            document.getElementById('app').style.height = "";
+        }
+    }
+
+    function ajustarLayoutDesktop() {
+        if (window.innerWidth > 480) {
+            document.documentElement.style.setProperty('--container-max-height', '850px');
+        } else {
+            document.documentElement.style.setProperty('--container-max-height', 'none');
+        }
+    }
+
+    window.addEventListener('resize', ajustarLayoutDesktop);
+    ajustarLayoutDesktop();
+
+    atualizarTela();
+</script>
+
+</body>
+</html>
