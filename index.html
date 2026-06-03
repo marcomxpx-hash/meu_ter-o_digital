@@ -136,7 +136,7 @@
             flex: 1;
             display: flex;
             flex-direction: column;
-            justify-content: center;
+            justify-content: flex-start; /* Evita que o conteúdo seja esmagado */
             overflow-y: auto;
             padding: 20px;
         }
@@ -219,7 +219,7 @@
             padding: 16px;
             border: none;
             border-radius: 8px;
-            font-size: 1rem;
+            font-size: 2rem; /* Ajustado: Alterado de 2.5rem para 2rem */
             font-weight: bold;
             cursor: pointer;
             transition: background 0.2s, transform 0.1s;
@@ -266,11 +266,13 @@
             background-color: #ba68c8;
             color: white;
             margin-top: 25px;
-            padding: 10px;
-            font-size: 0.85rem;
-            font-weight: normal;
-            width: 70%;
+            padding: 12px 15px;
+            font-size: 2rem; /* Ajustado: Alterado de 2.5rem para 2rem */
+            font-weight: bold;
+            width: 85%;
             align-self: center;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
         }
 
         .btn-doacao:hover {
@@ -313,7 +315,7 @@
 <script>
     const oracoes = {
         sinalcruz: { nome: "Sinal da Cruz", texto: "Pelo sinal da Santa Cruz, livrai-nos, Deus, nosso Senhor, dos nossos inimigos. Em nome do Pai, e do Filho, e do Espírito Santo. Amém." },
-        creio: { nome: "Creio (Apostólico)", texto: "Creio em Deus Pai Todo-Poderoso, Criador do céu e da terra; e em Jesus Cristo, seu único Filho, nosso Senhor; que foi concebido pelo poder do Espírito Santo; nasceu da Virgem Maria, padeceu sob Pôncio Pilatos, foi cuzificado, morto e sepultado; desceu à mansão dos mortos; ressucitou ao terceiro dia; subiu aos céus, está sentado à direita de Deus Pai todo-poderoso, donde há de vir a julgar os vivos e os mortos. Creio no Espírito Santo, na Santa Igreja Católica, na comunhão dos Santos, na remissão dos pecados, na ressurreição da carne, na vida eterna. Amém." },
+        creio: { nome: "Creio (Apostólico)", texto: "Creio em Deus Pai Todo-Poderoso, Criador do céu e da terra; e em Jesus Cristo, seu único Filho, nosso Senhor; que foi concebido pelo poder do Espírito Santo; nasceu da Virgem Maria, padeceu sob Pôncio Pilatos, foi crucificado, morto e sepultado; desceu à mansão dos mortos; ressucitou ao terceiro dia; subiu aos céus, está sentado à direita de Deus Pai todo-poderoso, donde há de vir a julgar os vivos e os mortos. Creio no Espírito Santo, na Santa Igreja Católica, na comunhão dos Santos, na remissão dos pecados, na ressurreição da carne, na vida eterna. Amém." },
         painosso: { nome: "Pai-Nosso", texto: "Pai nosso que estais nos céus, santificado seja o vosso nome; venha a nós o vosso reino, seja feita a vossa vontade assim na terra como no céu. O pão nosso de cada dia nos dai hoje; perdoai-nos as nossas ofensas assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação, mas livrai-nos do mal. Amém." },
         avemaria: { nome: "Ave-Maria", texto: "Ave Maria, cheia de graça, o Senhor é convosco, bendita sois vós entre as mulheres e bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora da nossa morte. Amém." },
         gloria: { nome: "Glória ao Pai", texto: "Glória ao Pai, ao Filho e ao Espírito Santo. Como era no princípio, agora e sempre. Amém." },
@@ -329,7 +331,6 @@
         "5º Mistério: A Perda e o Encontro de Jesus no Templo entre os Doutores"
     ];
 
-    // LÓGICA CORRIGIDA: Sem misturar propriedades vazias ou loops quebrados
     function gerarFluxoTerco() {
         let fluxo = [];
         fluxo.push({ tipo: 'inicio-fim', oracao: 'sinalcruz', label: 'Introdução' });
@@ -343,15 +344,12 @@
         for (let d = 1; d <= 5; d++) {
             let mistTexto = titulosMisterios[d-1];
             
-            // Pai Nosso da Dezena
             fluxo.push({ tipo: 'pai-nosso', oracao: 'painosso', dezena: d, mist: mistTexto });
             
-            // As 10 Ave-Marias completas
             for (let a = 1; a <= 10; a++) {
                 fluxo.push({ tipo: 'ave-maria', oracao: 'avemaria', conta: a, dezena: d, mist: mistTexto });
             }
             
-            // Transições da Dezena
             fluxo.push({ tipo: 'transicao', oracao: 'gloria', dezena: d, mist: mistTexto });
             fluxo.push({ tipo: 'transicao', oracao: 'jaculatoria', dezena: d, mist: mistTexto });
         }
@@ -421,7 +419,6 @@
         }
     }
 
-    // Corrigido para não quebrar índices ao retornar
     function voltarConta() {
         if (indiceAtual > 0) {
             indiceAtual--;
@@ -447,7 +444,8 @@
                 <span style="font-size: 2.5rem;">🌹🙏✨</span>
             </div>
             <button class="btn-action btn-recomeçar" onclick="recomecarTerco()">🔄 Rezar Novamente</button>
-            <button class="btn-action btn-doacao" onclick="fazerDoacao()">💝 Colabore com o projeto</button>
+            
+            <button class="btn-action btn-doacao" onclick="fazerDoacao()">💝 Apoiar o nosso projeto via Mercado Pago</button>
         `;
         
         appContainer.insertBefore(conclusaoBox, document.getElementById('progresso-status'));
@@ -491,6 +489,19 @@
 
     window.addEventListener('resize', ajustarLayoutDesktop);
     ajustarLayoutDesktop();
+
+    // Ativa o fullscreen automático no primeiro clique/toque do usuário em qualquer lugar da página
+    window.addEventListener('click', function iniciarFullscreen() {
+        if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().then(() => {
+                document.getElementById('app').style.height = "100vh";
+            }).catch(err => {
+                console.log(`Fullscreen automático dependente de permissão: ${err.message}`);
+            });
+        }
+        // Remove o escutador após o primeiro clique para evitar chamadas repetidas desnecessárias
+        window.removeEventListener('click', iniciarFullscreen);
+    });
 
     atualizarTela();
 </script>
